@@ -61,7 +61,7 @@ namespace Avalonia.FreeDesktop.DBusIme
         {
             foreach (var name in _knownNames)
             {
-                var dbus = new OrgFreedesktopDBus(Connection, "org.freedesktop.DBus", "/org/freedesktop/DBus");
+                var dbus = new OrgFreedesktopDBusProxy(Connection, "org.freedesktop.DBus", "/org/freedesktop/DBus");
                 try
                 {
                     _disposables.Add(await dbus.WatchNameOwnerChangedAsync(OnNameChange));
